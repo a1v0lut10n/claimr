@@ -61,9 +61,10 @@ declarative programs.
   steps for the whole query, reached as a runtime error that names the
   goal — an untabled recursion over cyclic data is reported, never a hang
   ([`docs/design/2026-11-11-step-limit-for-queries.md`](docs/design/2026-11-11-step-limit-for-queries.md))
-- **Parser generated with [rustemo](https://crates.io/crates/rustemo)**, an
-  LR parser generator for Rust — the grammar file is the single source of
-  truth for the syntax, and syntax errors carry line/column positions
+- **Parser generated with [grammr](https://github.com/a1v0lut10n/grammr)**,
+  an LR parser generator for Rust — the grammar file is the single source
+  of truth for the syntax, the generated parser is one self-contained file
+  with no dependency, and syntax errors carry line/column positions
 - **Highlight tokens** (`highlight::line_tokens`): error-tolerant, line-based
   lexing in claimr's own vocabulary, for editors and UIs
 
@@ -79,7 +80,7 @@ implemented. Open: non-linear and finite-domain constraints. The
 
 ## Grammar
 
-The authoritative grammar is [`src/parser/claimr.rustemo`](src/parser/claimr.rustemo);
+The authoritative grammar is [`src/parser/claimr.grammr`](src/parser/claimr.grammr);
 [`docs/reference/grammar.md`](docs/reference/grammar.md) is an EBNF view of it.
 The top-level shape:
 
@@ -378,15 +379,15 @@ nonlinear.claimr: in `?- { Y = X * Z }.`: non-linear constraint `X * Z` is still
 claimr/
 ├── Cargo.toml
 ├── CHANGELOG.md         # what each release added
-├── build.rs             # generates the parser from the grammar (rustemo)
 ├── src/
 │   ├── lib.rs           # public API: parse_program, parse_clause, ParseError
 │   ├── ast.rs           # AST types
 │   ├── number.rs        # exact rational Number type (no floats)
 │   ├── parser/
-│   │   ├── claimr.rustemo       # THE grammar (authoritative)
-│   │   ├── claimr_actions.rs    # semantic actions: productions -> ast
-│   │   └── mod.rs               # includes the generated parser (OUT_DIR)
+│   │   ├── claimr.grammr        # THE grammar (authoritative)
+│   │   ├── generated.rs         # the parser grammr generates from it (checked in)
+│   │   ├── actions.rs           # semantic actions: productions -> ast
+│   │   └── mod.rs               # parse: the generated parser with the actions
 │   ├── eval/            # evaluator: store (heap, trail, dif, numeric glue), compile, SLD machine, tables, projection, answers, explanations
 │   ├── solver/          # exact linear solver: delta-rationals, linear expressions, simplex
 │   ├── highlight.rs     # error-tolerant line lexer for editors and UIs
@@ -404,15 +405,18 @@ claimr/
 ## Development
 
 ```bash
-cargo build                                # also regenerates the parser if the grammar changed
+cargo build
 cargo test
 cargo clippy --all-targets -- -D warnings
 ```
 
-To change the language: edit `src/parser/claimr.rustemo`, then adjust
-`src/parser/claimr_actions.rs` (rustemo appends stubs for new productions and
-preserves your edits), add an example under `examples/`, and update the EBNF
-view in `docs/reference/grammar.md`.
+To change the language: edit `src/parser/claimr.grammr`, generate the
+parser again (`grammr src/parser/claimr.grammr -o src/parser/generated.rs`,
+with [grammr](https://github.com/a1v0lut10n/grammr)'s command-line tool),
+adjust `src/parser/actions.rs` (a test names the productions whose
+numbers moved), add an example under `examples/`, and update the EBNF
+view in `docs/reference/grammar.md`. A test fails while the parser checked
+in is not the grammar's.
 
 Documentation, decision records, and the development journal follow the
 aivolution documentation workflow — see [`docs/README.md`](docs/README.md).

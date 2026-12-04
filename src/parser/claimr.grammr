@@ -1,7 +1,9 @@
 // Claimr grammar — the AUTHORITATIVE definition of the language.
 // ================================================================
-// Parsed by rustemo (LR(1)); the parser is generated at build time (see
-// build.rs). `docs/reference/grammar.md` is a rendered view of this file —
+// The parser is generated from this file by grammr (LR(1)) and checked in
+// as generated.rs: after a change here, make it again (see mod.rs; a test
+// fails until then). The language of this file is rustemo's, which grammr
+// reads. `docs/reference/grammar.md` is a rendered view of this file —
 // change the grammar here first, then the actions, then add an example under
 // examples/ (the test suite parses every `.claimr` file there).
 //
@@ -127,7 +129,7 @@ Args: exprs=Expr+[Comma];
 // template inside an unclosed `<` can only open the body. `<` `>` keep
 // their relational meaning in Constraint and `.` its terminator meaning
 // after a clause: an Expr never meets either in the same LR state (zero
-// conflicts, checked with rcomp).
+// conflicts, checked with `grammr --check`).
 Expr: left=Expr '+' right=Expr  {Add, left, 1}
     | left=Expr '-' right=Expr  {Sub, left, 1}
     | left=Expr '*' right=Expr  {Mul, left, 2}

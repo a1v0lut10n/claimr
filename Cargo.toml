@@ -4,11 +4,11 @@ version = "0.8.0"
 edition = "2024"
 rust-version = "1.85"
 authors = ["Hans Van Wesenbeeck <hvw@aivolution.ch>"]
-description = "Claimr — a constraint logic programming language, Prolog III inspired, parsed with a rustemo-generated LR parser."
+description = "Claimr — a constraint logic programming language, Prolog III inspired, with exact rational arithmetic."
 repository = "https://github.com/a1v0lut10n/claimr"
 license = "Apache-2.0"
 readme = "README.md"
-keywords = ["constraint", "logic-programming", "prolog", "parser", "rustemo"]
+keywords = ["constraint", "logic-programming", "prolog", "clp", "solver"]
 categories = ["parser-implementations", "compilers"]
 # The crate ships the source, examples (the tests parse and run them), README,
 # LICENSE and NOTICE; the documentation workflow tree and branding raster are
@@ -55,10 +55,6 @@ num-bigint = "0.4"
 num-integer = "0.1"
 num-rational = { version = "0.4", features = ["num-bigint"] }
 num-traits = "0.2"
-rustemo = "0.9.1"
 rustyline = { version = "18", optional = true }
 ctrlc = { version = "3", optional = true }
 thiserror = "1"
-
-[build-dependencies]
-rustemo-compiler = "0.9.1"
