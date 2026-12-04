@@ -27,7 +27,7 @@ that is done. It is a step by hand held by a test, which is what grammr
 had for its own front end for one ticket (GRM-0017) and then replaced
 with a build that generates the parser (GRM-0018).
 
-claimr can do the same: a `build.rs` that calls `grammr-compiler` and
+claimr can do the same: a `build.rs` that calls grammr's generator and
 writes the parser to `OUT_DIR`. Then a change to the grammar needs
 nothing but a build, the 300 KB generated file leaves the repository,
 and the fingerprint test goes.
@@ -42,13 +42,14 @@ and the fingerprint test goes.
 
 - **No cycle with grammr.** grammr's generator is to depend on claimr,
   for constraints in the grammar notation. With claimr building on
-  grammr's generator that is a loop: grammr-compiler → claimr →
-  grammr-compiler. Cargo would resolve it across versions (the claimr
+  grammr's generator that is a loop: grammr → claimr →
+  grammr. Cargo would resolve it across versions (the claimr
   being built, and an older claimr inside the generator), at the price
   of building claimr twice and of every release of one waiting on the
-  other. The way out to look at first: the constraints are a feature of
-  grammr-compiler, and claimr's build dependency leaves it off
-  (`default-features = false`), so the generator claimr builds with has
+  other. The way out to look at first: the constraints are a cargo feature
+  of grammr, and claimr's build dependency leaves it off
+  (`default-features = false, features = ["generator"]`: grammr is
+  one crate since GRM-0022, its generator a feature), so the generator claimr builds with has
   no claimr in it. claimr's own grammar has no `constraints` section.
 - **What a build of claimr costs then.** Today the library builds the
   `num-*` crates and `thiserror`. With this it also builds the
