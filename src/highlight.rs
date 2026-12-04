@@ -1,7 +1,7 @@
 //! CLM-0009: claimr's token vocabulary, for editors.
 //!
 //! An error-tolerant, line-based lexer over the grammar's terminals
-//! (`src/parser/claimr.rustemo`). Line-based and stateless on purpose:
+//! (`src/parser/claimr.grammr`). Line-based and stateless on purpose:
 //! an editor's buffer is mid-edit most of the time — a full LR parse
 //! fails there; lexing never does. Ranges are byte ranges within the
 //! line. The parser proper stays the source of truth for *meaning*;
@@ -260,7 +260,7 @@ mod tests {
     /// lexer knows how to produce.
     #[test]
     fn lexer_covers_the_grammars_terminal_set() {
-        let grammar = include_str!("parser/claimr.rustemo");
+        let grammar = include_str!("parser/claimr.grammr");
         let terminals_block = grammar.split("terminals").nth(1).expect("terminals block");
         for line in terminals_block.lines() {
             let Some((name, rest)) = line.split_once(':') else {

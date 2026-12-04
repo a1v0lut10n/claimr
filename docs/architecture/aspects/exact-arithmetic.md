@@ -24,7 +24,7 @@ integers").
    writes (`18.5` = 37/2, `0.10` = 1/10); integers are the denominator-1
    case. *Test:* `src/number.rs` tests; parser tests asserting
    `Number::from_ratio`. Realised in [`parser`](../README.md#components)
-   (`claimr_actions.rs`) via `Number::from_literal`.
+   (`actions.rs`) via `Number::from_literal`.
 3. **Solver arithmetic is exact.** Coefficients, bounds, values and
    δ-rationals are `Number`s; `0.1 + 0.2 = 0.3` holds; `1/3` is exact.
    *Test:* `src/solver/simplex.rs` `exact_rationals_no_drift`;
