@@ -349,7 +349,7 @@ term is its equations, `X = f(X)` as a compound containing `Var("X")`.
 A program that embeds the engine leaves the command line out:
 
 ```toml
-claimr = { version = "0.8", default-features = false }
+claimr = { version = "0.9", default-features = false }
 ```
 
 The default feature `cli` owns the REPL's line editor and the Ctrl-C
