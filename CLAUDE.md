@@ -62,9 +62,10 @@ golden run test, and an optional `.args` sibling supplies the flags the
 golden run passes (`explain.args` holds `--explain`).
 The generated parser is `src/parser/generated.rs`, committed and never edited
 by hand. After a change to the grammar, make it again with grammr's
-command-line tool:
+command-line tool (version 0.2 or newer):
 
 ```bash
+cargo install grammr                      # once: the tool is not a dependency of claimr
 grammr src/parser/claimr.grammr -o src/parser/generated.rs
 ```
 
