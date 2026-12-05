@@ -25,6 +25,14 @@ under `docs/design/` that decided it.
 - The grammar file is `src/parser/claimr.grammr` (was `claimr.rustemo`);
   its language is unchanged.
 
+### Fixed
+
+- **`LICENSE` is the text of the Apache License 2.0 as apache.org has
+  it.** The file differed from it: Section 6 lacked the words
+  "reasonable and customary use in", and the appendix was worded
+  differently. The appendix's copyright line reads
+  `Copyright 2025-2026 Hans Van Wesenbeeck`.
+
 ## [0.8.0] — 2026-11-22
 
 The release for a program that embeds claimr. genite's rule runner was the
