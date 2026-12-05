@@ -412,7 +412,8 @@ cargo clippy --all-targets -- -D warnings
 
 To change the language: edit `src/parser/claimr.grammr`, generate the
 parser again (`grammr src/parser/claimr.grammr -o src/parser/generated.rs`,
-with [grammr](https://github.com/a1v0lut10n/grammr)'s command-line tool),
+with [grammr](https://github.com/a1v0lut10n/grammr)'s command-line tool:
+`cargo install grammr`, version 0.2 or newer),
 adjust `src/parser/actions.rs` (a test names the productions whose
 numbers moved), add an example under `examples/`, and update the EBNF
 view in `docs/reference/grammar.md`. A test fails while the parser checked
